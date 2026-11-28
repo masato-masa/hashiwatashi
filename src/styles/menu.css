@@ -7,6 +7,7 @@
   height: auto;
 }
 .home-title {
+  margin-bottom: 18px;
   font-size: 2.2rem;
   letter-spacing: 0.06em;
 }
@@ -18,7 +19,7 @@
   margin: 0 auto;
   background: linear-gradient(180deg, #8ecde8 0%, #6db4d6 100%);
   border-radius: 22px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 4px 14px rgb(115 80 86 / 0.1);
   overflow: hidden;
 }
 .hero-svg {
@@ -40,8 +41,3 @@
   }
 }
 
-.home-progress {
-  color: var(--star);
-  font-weight: 700;
-  font-size: 15px;
-}

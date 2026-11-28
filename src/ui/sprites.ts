@@ -24,14 +24,14 @@ export function bridgeSvg(k: number, x1: number, y1: number, x2: number, y2: num
 export type IslandMode = 'idle' | 'done' | 'bad' | 'lit';
 
 /** 島。数字つき。mode で色が変わる。 */
-export function islandSvg(i: number, cx: number, cy: number, n: number, mode: IslandMode, extra = ''): string {
+export function islandSvg(i: number, cx: number, cy: number, n: number, mode: IslandMode, extra = '', sc = 1): string {
   const fill = mode === 'bad' ? '#ffd9d4' : mode === 'lit' ? '#ffe9a0' : mode === 'done' ? '#bfe6b4' : '#f8ecc8';
   const edge = mode === 'bad' ? '#d9453c' : mode === 'lit' ? '#f0b83a' : mode === 'done' ? '#62b36a' : '#d7bf88';
   const ink = mode === 'bad' ? '#b3261e' : mode === 'lit' ? '#8a5a12' : mode === 'done' ? '#255f35' : '#6b4a3a';
   const halo =
     mode === 'lit' ? `<circle class="halo" cx="0" cy="0" r="54" fill="#ffe28a" opacity="0.55"/>` : '';
   return (
-    `<g class="isl ${mode} ${extra}" data-i="${i}" transform="translate(${cx} ${cy})">` +
+    `<g class="isl ${mode} ${extra}" data-i="${i}" transform="translate(${cx} ${cy})${sc === 1 ? '' : ` scale(${sc})`}">` +
     `<g class="isl-in">` +
     halo +
     `<ellipse cx="0" cy="9" rx="37" ry="32" fill="#1c4a66" opacity="0.18"/>` +

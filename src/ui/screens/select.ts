@@ -5,7 +5,6 @@ import type { Deps } from '../types.ts';
 export function renderSelect(root: HTMLElement, deps: Deps): () => void {
   const { store } = deps;
   const worlds = WORLDS.map((w) => {
-    const unlockedAny = w.levels.some((l) => store.isUnlocked(l.id));
     const cards = w.levels
       .map((l) => {
         const open = store.isUnlocked(l.id);
@@ -18,7 +17,7 @@ export function renderSelect(root: HTMLElement, deps: Deps): () => void {
       })
       .join('');
     return `<section class="world">
-      <h2 class="world-head"><span class="world-name">${w.id} ${w.name}</span>${unlockedAny ? `<span class="world-stars">★ ${store.worldStars(w.levels.map((l) => l.id))} / ${w.levels.length * 3}</span>` : ''}</h2>
+      <h2 class="world-head"><span class="world-name">${w.id} ${w.name}</span></h2>
       <div class="level-grid">${cards}</div>
     </section>`;
   }).join('');

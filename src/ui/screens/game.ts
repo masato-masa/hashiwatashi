@@ -59,6 +59,8 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     timers.add(id);
     return id;
   };
+  /** 大きい盤ほど 1 マスが小さいので、島を大きく描く（9×9 で 1.15 倍） */
+  const islScale = w >= 9 ? 1.15 : w >= 8 ? 1.1 : w >= 7 ? 1.05 : 1;
   const cx = (i: number): number => (p.x[i]! + 0.5) * U;
   const cy = (i: number): number => (p.y[i]! + 0.5) * U;
 
@@ -81,7 +83,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         </div>
         <div class="status-bar">
           <span class="stat"><span class="stat-label">橋</span><span class="stat-num placed">0</span><span class="stat-label">/ ${p.total}</span></span>
-          <span class="stat"><span class="stat-label">ヒント</span><span class="stat-num hintn">0</span></span>
         </div>
       </header>
       <div class="board-wrap">
@@ -105,7 +106,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         <div class="sheet message-card">
           <p class="message-title">できた!</p>
           <div class="stars"></div>
-          <p class="message-sub"></p>
           <div class="message-buttons">
             <button class="sheet-btn next-btn" type="button">つぎへ</button>
             <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
@@ -124,7 +124,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const gPreview = q<SVGGElement>('.preview');
   const msgEl = q<HTMLElement>('.msg-line');
   const placedEl = q<HTMLElement>('.placed');
-  const hintnEl = q<HTMLElement>('.hintn');
   const undoBtn = q<HTMLButtonElement>('.undo-btn');
   const msg = q<HTMLElement>('.game-message');
   if (!next) q('.next-btn').setAttribute('hidden', '');
@@ -144,7 +143,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         const ex = [i === sel ? 'sel' : '', hintFocus.includes(i) ? 'focus' : '', i === hover ? 'hover' : '', hintWrong && hintFocus.includes(i) ? 'wrong' : '']
           .filter(Boolean)
           .join(' ');
-        return islandSvg(i, cx(i), cy(i), n, modeOf(i), ex);
+        return islandSvg(i, cx(i), cy(i), n, modeOf(i), ex, islScale);
       })
       .join('');
   }
@@ -181,7 +180,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     let n = 0;
     for (const v of cnt) n += v;
     placedEl.textContent = String(n);
-    hintnEl.textContent = String(hints);
     undoBtn.disabled = history.length === 0 || cleared;
     renderMsg();
   }
@@ -287,7 +285,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     deps.store.record(level.id, stars);
     sfx.clear();
     q('.stars').innerHTML = [0, 1, 2].map((i) => `<span class="star${i < stars ? ' on' : ''}" style="--i:${i}">★</span>`).join('');
-    q('.message-sub').textContent = hints === 0 ? 'ヒントなしで クリア!' : `ヒント ${hints} 回 ・ ヒントなしで ★3`;
     msg.hidden = false;
   }
 

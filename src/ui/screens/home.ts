@@ -16,12 +16,10 @@ export function renderHome(root: HTMLElement, deps: Deps): () => void {
         <div class="home">
           <div class="home-art"><div class="home-hero">${heroSvg()}</div></div>
           <h1 class="home-title">はしわたし</h1>
-          <p class="home-sub">島と島に 橋を わたそう</p>
           <div class="home-buttons">
             <button class="home-btn primary resume-btn" type="button">${total > 0 ? 'つづきから' : 'はじめる'}</button>
             <button class="home-btn select-btn" type="button">ステージを えらぶ</button>
           </div>
-          <p class="home-progress">★ ${total} / ${ALL_LEVELS.length * 3}</p>
         </div>
         <button class="dev-pill" type="button">テスト用</button>
       </div>`;
