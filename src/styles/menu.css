@@ -1,0 +1,47 @@
+.home-screen {
+  text-align: center;
+}
+.home-art {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.home-title {
+  font-size: 2.2rem;
+  letter-spacing: 0.06em;
+}
+/* ホームの絵。海に島と橋。 */
+.home-hero {
+  position: relative;
+  width: min(86vw, 320px);
+  aspect-ratio: 380 / 200;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #8ecde8 0%, #6db4d6 100%);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.hero-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-svg .isl {
+  animation: bob 2.4s ease-in-out infinite alternate;
+}
+.hero-svg .isl .isl-in {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes bob {
+  to {
+    translate: 0 -2px;
+  }
+}
+
+.home-progress {
+  color: var(--star);
+  font-weight: 700;
+  font-size: 15px;
+}

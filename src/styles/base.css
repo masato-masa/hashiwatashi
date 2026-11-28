@@ -1,0 +1,32 @@
+/* 共通のクロームは shared/ にある（出どころは C:\claude\shared-ui）。ここはこのゲームの色と外枠。 */
+@import './shared/tokens.css';
+@import './shared/chrome.css';
+
+:root {
+  --level-cols: 4;
+  /* 盤は海の色。共通部分の色域は変えない。 */
+  --sea: #7cc0de;
+  --sea-deep: #5fa9cc;
+  --star: #f3c55a;
+  --star-off: #e4dcd5;
+  --radius: 14px;
+  --shadow: var(--shadow-xs);
+}
+
+html,
+body {
+  min-height: 100%;
+  overscroll-behavior: none;
+}
+
+.app {
+  max-width: 592px;
+  margin: 0 auto;
+}
+
+.star {
+  color: var(--star-off);
+}
+.star.on {
+  color: var(--star);
+}
